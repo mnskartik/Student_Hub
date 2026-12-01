@@ -7,6 +7,7 @@ Student Life Hub is an open-source platform designed to make everyday student li
 ## Vision
 
 Build a free, welcoming, student-first platform that helps learners:
+
 - Find and share useful study resources.
 - Discover jobs, internships, scholarships, and events.
 - Organize schedules, tasks, and academic goals.
@@ -14,13 +15,14 @@ Build a free, welcoming, student-first platform that helps learners:
 
 ## Project status
 
-🚧 Early planning / MVP development.
+🚧 MVP development. The initial web application shell is in place.
 
 This project is being built in the open. Contributions, ideas, feedback, and documentation improvements are welcome.
 
 ## MVP scope
 
 The first release aims to include:
+
 1. Authentication and student profiles
 2. Study resources with search and categories
 3. Jobs and internship listings
@@ -44,12 +46,50 @@ The stack may evolve through community discussion.
 
 ## Getting started
 
-Development setup instructions will be added as the application structure is created. For now:
+The web app lives in [`apps/web`](apps/web) and is built with Next.js (App Router), TypeScript and Tailwind CSS.
 
-1. Read the project documents in `/docs`.
-2. Check the roadmap and open issues.
-3. Discuss major changes before implementing them.
-4. Follow `CONTRIBUTING.md` before submitting a pull request.
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 20.9 or newer (LTS recommended)
+- npm 10 or newer (bundled with Node.js)
+
+### Run locally
+
+```bash
+git clone https://github.com/<your-username>/student-life-hub.git
+cd student-life-hub/apps/web
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000> in your browser. Pages reload automatically as you edit files in `src/`.
+
+### Available scripts
+
+Run these from `apps/web`:
+
+| Command                | Description                             |
+| ---------------------- | --------------------------------------- |
+| `npm run dev`          | Start the development server            |
+| `npm run build`        | Create a production build               |
+| `npm run start`        | Serve the production build              |
+| `npm run lint`         | Lint the code with ESLint               |
+| `npm run typecheck`    | Type-check the code with TypeScript     |
+| `npm run format`       | Format all files with Prettier          |
+| `npm run format:check` | Check formatting without changing files |
+
+Before opening a pull request, please make sure `npm run lint`, `npm run typecheck`, `npm run format:check` and `npm run build` all pass.
+
+### Web app structure
+
+```text
+apps/web/src/
+├── app/              # Routes: landing page, dashboard, resources, career, community, planner
+├── components/       # Shared UI (site header, footer, placeholders)
+└── lib/              # Shared helpers (navigation config)
+```
+
+New to the project? Also read the documents in `/docs`, check the roadmap and open issues, and follow [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Repository structure (planned)
 
