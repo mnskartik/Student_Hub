@@ -28,6 +28,7 @@ Thank you for considering a contribution! Student Life Hub is a community projec
 - Do not commit secrets, API keys, credentials, or private student data.
 - Add or update tests when behavior changes.
 - Update documentation when needed.
+- Build pages from the shared components in `apps/web/src/components/ui` (see its README) before writing new markup.
 
 ## Pull request process
 
@@ -39,6 +40,7 @@ Thank you for considering a contribution! Student Life Hub is a community projec
 6. Wait for review and respond constructively to feedback.
 
 Suggested branch names:
+
 - `feature/resource-search`
 - `fix/planner-date-bug`
 - `docs/setup-guide`
@@ -46,6 +48,7 @@ Suggested branch names:
 ## Commit message style
 
 Use concise messages, for example:
+
 - `feat: add resource filters`
 - `fix: correct planner timezone`
 - `docs: update local setup`

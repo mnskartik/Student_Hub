@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { CheckIcon } from "@/components/icons";
+import { Badge, Card, CardHeader, SectionHeader } from "@/components/ui";
+import { focusRing } from "@/lib/styles";
 
 type SectionPlaceholderProps = {
   title: string;
@@ -18,7 +20,7 @@ export function SectionPlaceholder({
       <nav aria-label="Breadcrumb" className="text-muted text-sm">
         <Link
           href="/"
-          className="hover:text-ink focus-visible:outline-accent rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          className={`hover:text-ink rounded transition-colors ${focusRing}`}
         >
           Home
         </Link>
@@ -30,37 +32,34 @@ export function SectionPlaceholder({
         </span>
       </nav>
 
-      <header className="mt-6 max-w-2xl">
-        <h1 className="text-ink text-3xl font-semibold tracking-tight sm:text-4xl">
-          {title}
-        </h1>
-        <p className="text-muted mt-3 text-lg leading-relaxed">{description}</p>
-      </header>
+      <SectionHeader
+        as="h1"
+        title={title}
+        description={description}
+        className="mt-6"
+      />
 
-      <section
-        aria-labelledby="coming-soon"
-        className="border-line bg-surface mt-12 max-w-2xl rounded-xl border"
-      >
-        <div className="border-line flex items-center justify-between gap-4 border-b px-6 py-4">
-          <h2 id="coming-soon" className="text-ink text-sm font-medium">
-            What&apos;s planned
-          </h2>
-          <span className="bg-accent-soft text-accent rounded-full px-2.5 py-0.5 text-xs font-medium">
-            In progress
-          </span>
-        </div>
-        <ul className="divide-line divide-y">
-          {plannedFeatures.map((feature) => (
-            <li
-              key={feature}
-              className="text-body flex items-start gap-3 px-6 py-3.5 text-[15px]"
-            >
-              <CheckIcon className="text-accent mt-0.5 size-4 shrink-0" />
-              {feature}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Card flush className="mt-12 max-w-2xl">
+        <section aria-labelledby="coming-soon">
+          <CardHeader>
+            <h2 id="coming-soon" className="text-ink text-sm font-medium">
+              What&apos;s planned
+            </h2>
+            <Badge variant="accent">In progress</Badge>
+          </CardHeader>
+          <ul className="divide-line divide-y">
+            {plannedFeatures.map((feature) => (
+              <li
+                key={feature}
+                className="text-body flex items-start gap-3 px-6 py-3.5 text-[15px]"
+              >
+                <CheckIcon className="text-accent mt-0.5 size-4 shrink-0" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </Card>
     </div>
   );
 }
