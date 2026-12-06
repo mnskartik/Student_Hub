@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { NAV_ITEMS } from "@/lib/navigation";
+import { focusRing } from "@/lib/styles";
 
 export function SiteFooter() {
   return (
@@ -16,7 +17,7 @@ export function SiteFooter() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-muted hover:text-ink focus-visible:outline-accent rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className={`text-muted hover:text-ink rounded transition-colors ${focusRing}`}
                 >
                   {item.label}
                 </Link>

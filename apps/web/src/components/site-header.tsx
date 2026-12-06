@@ -6,9 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { CloseIcon, MenuIcon, NavIcon } from "@/components/icons";
 import { NAV_ITEMS, isActivePath } from "@/lib/navigation";
-
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+import { focusRing } from "@/lib/styles";
 
 /** Matches Tailwind's `md` breakpoint, where the desktop nav takes over. */
 const DESKTOP_QUERY = "(min-width: 48rem)";

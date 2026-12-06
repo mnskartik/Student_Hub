@@ -17,6 +17,9 @@
   --color-accent: #2f6f5e;
   --color-accent-hover: #255a4c;
   --color-accent-soft: #eaf3ef;
+  --color-danger: #b42318;
+  --color-danger-hover: #912018;
+  --color-danger-soft: #fef3f2;
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
