@@ -2,5 +2,7 @@ export * from "./badge";
 export * from "./button";
 export * from "./card";
 export * from "./empty-state";
+export * from "./error-state";
 export * from "./input";
+export * from "./loading-state";
 export * from "./section-header";
