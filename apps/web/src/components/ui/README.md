@@ -16,6 +16,10 @@ import { Button, ButtonLink, Card, Badge } from "@/components/ui";
 | `CardHeader`    | A divided header row inside a `flush` card      |                                                                        |
 | `Input`         | A labelled text field                           | `label` (required), `hint`, `error`, `size`: sm · md                   |
 | `Badge`         | A short, non-interactive status or label        | `variant`: neutral · accent · danger; `dot`                            |
+| `PageContainer` | The outer wrapper of every standard page        | Site width, vertical padding, `gap-12` between children                |
+| `Container`     | Site width inside a full-bleed band (hero)      | `className` for vertical padding                                       |
+| `PageHeader`    | A page's h1, intro and page actions             | `title`, `description`, `actions`, `breadcrumbs`                       |
+| `Breadcrumbs`   | Path to a nested page (2+ levels deep only)     | `items`: `{ label, href? }[]`, current page last                       |
 | `SectionHeader` | The title and intro of a page or section        | `as`: h1 · h2 · h3; `id`; `description`; `actions`                     |
 | `EmptyState`    | Nothing to show yet: no results, no items, 404  | `title`, `description`, `icon`, `action`, `headingAs`: h2 · h3         |
 | `ErrorState`    | Content failed to load (`role="alert"`)         | `title`, `description`, `onRetry`, `retryLabel`, `action`, `headingAs` |
@@ -41,6 +45,11 @@ import { Button, ButtonLink, Card, Badge } from "@/components/ui";
 - **Disabled:** use the native `disabled` attribute on `Button`/`Input`. For a
   `ButtonLink` that can't be used, set `aria-disabled` and remove the `href`
   target, or render a disabled `Button` instead.
+- **Page layout:** a page is `<PageContainer>` → `<PageHeader>` → content.
+  Don't add your own width, side padding or top/bottom margins; the container
+  spaces its children. Full-bleed bands use `Container` inside. Pass
+  `breadcrumbs` only on nested pages (e.g. Resources / a resource), with real
+  routes as `href`; top-level sections are already marked in the main nav.
 - **Page states:** every list shows one of `LoadingState`, `ErrorState` or
   `EmptyState` when it has no items to render. Only give an action that works
   today. `ErrorState` shows "Try again" only when you pass `onRetry`, so leave

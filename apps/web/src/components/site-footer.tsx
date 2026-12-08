@@ -1,12 +1,14 @@
 import Link from "next/link";
 
 import { NAV_ITEMS } from "@/lib/navigation";
-import { focusRing } from "@/lib/styles";
+import { focusRing, pageWidth } from "@/lib/styles";
 
 export function SiteFooter() {
   return (
     <footer className="border-line bg-surface border-t">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-sm sm:px-8 md:flex-row md:items-center md:justify-between">
+      <div
+        className={`${pageWidth} flex flex-col gap-6 py-10 text-sm md:flex-row md:items-center md:justify-between`}
+      >
         <div>
           <p className="text-ink font-medium">Student Life Hub</p>
           <p className="text-muted mt-1">Open source and student-first.</p>

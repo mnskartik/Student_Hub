@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ArrowRightIcon } from "@/components/icons";
-import { ButtonLink, EmptyState } from "@/components/ui";
+import { ButtonLink, EmptyState, PageContainer } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="animate-fade-in mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    <PageContainer>
       <h1 className="sr-only">Page not found</h1>
       <EmptyState
         title="We couldn't find that page"
@@ -26,6 +26,6 @@ export default function NotFound() {
           </>
         }
       />
-    </div>
+    </PageContainer>
   );
 }
