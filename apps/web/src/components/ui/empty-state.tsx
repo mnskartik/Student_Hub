@@ -7,8 +7,11 @@ export type EmptyStateProps = {
   description?: ReactNode;
   /** A decorative icon, shown in a soft accent tile. */
   icon?: ReactNode;
-  /** Usually one or two buttons that help the user move on. */
+  /** Usually one or two buttons that help the user move on. Only pass actions
+   * that work today: leave it out rather than show an inert button. */
   action?: ReactNode;
+  /** Heading element for the title. Use h3 when the state sits under an h2. */
+  headingAs?: "h2" | "h3";
   className?: string;
 };
 
@@ -18,6 +21,7 @@ export function EmptyState({
   description,
   icon,
   action,
+  headingAs: Heading = "h2",
   className,
 }: EmptyStateProps) {
   return (
@@ -35,14 +39,14 @@ export function EmptyState({
           {icon}
         </span>
       )}
-      <h2
+      <Heading
         className={cn(
           "text-ink text-lg font-semibold",
           icon ? "mt-5" : undefined,
         )}
       >
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p className="text-muted mt-2 max-w-sm text-sm leading-relaxed">
           {description}

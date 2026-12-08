@@ -7,17 +7,20 @@ barrel:
 import { Button, ButtonLink, Card, Badge } from "@/components/ui";
 ```
 
-| Component       | Use for                                         | Options                                                               |
-| --------------- | ----------------------------------------------- | --------------------------------------------------------------------- |
-| `Button`        | An action on the current page                   | `variant`: primary · secondary · ghost · danger; `size`: sm · md · lg |
-| `ButtonLink`    | Navigation that should look like a button       | Same as `Button`; takes every `next/link` prop                        |
-| `buttonStyles`  | Button classes for an element you don't control | `{ variant, size }`                                                   |
-| `Card`          | A bordered surface grouping related content     | `flush` removes padding                                               |
-| `CardHeader`    | A divided header row inside a `flush` card      |                                                                       |
-| `Input`         | A labelled text field                           | `label` (required), `hint`, `error`, `size`: sm · md                  |
-| `Badge`         | A short, non-interactive status or label        | `variant`: neutral · accent · danger; `dot`                           |
-| `SectionHeader` | The title and intro of a page or section        | `as`: h1 · h2 · h3; `id`; `description`; `actions`                    |
-| `EmptyState`    | Nothing to show yet: no results, no items, 404  | `title`, `description`, `icon`, `action`                              |
+| Component       | Use for                                         | Options                                                                |
+| --------------- | ----------------------------------------------- | ---------------------------------------------------------------------- |
+| `Button`        | An action on the current page                   | `variant`: primary · secondary · ghost · danger; `size`: sm · md · lg  |
+| `ButtonLink`    | Navigation that should look like a button       | Same as `Button`; takes every `next/link` prop                         |
+| `buttonStyles`  | Button classes for an element you don't control | `{ variant, size }`                                                    |
+| `Card`          | A bordered surface grouping related content     | `flush` removes padding                                                |
+| `CardHeader`    | A divided header row inside a `flush` card      |                                                                        |
+| `Input`         | A labelled text field                           | `label` (required), `hint`, `error`, `size`: sm · md                   |
+| `Badge`         | A short, non-interactive status or label        | `variant`: neutral · accent · danger; `dot`                            |
+| `SectionHeader` | The title and intro of a page or section        | `as`: h1 · h2 · h3; `id`; `description`; `actions`                     |
+| `EmptyState`    | Nothing to show yet: no results, no items, 404  | `title`, `description`, `icon`, `action`, `headingAs`: h2 · h3         |
+| `ErrorState`    | Content failed to load (`role="alert"`)         | `title`, `description`, `onRetry`, `retryLabel`, `action`, `headingAs` |
+| `LoadingState`  | A list or page is loading (`role="status"`)     | `label`, `showLabel`, `rows`, `layout`: list · cards                   |
+| `Skeleton`      | One placeholder block, for custom loading UIs   | Size with `className`                                                  |
 
 ## Conventions
 
@@ -38,5 +41,10 @@ import { Button, ButtonLink, Card, Badge } from "@/components/ui";
 - **Disabled:** use the native `disabled` attribute on `Button`/`Input`. For a
   `ButtonLink` that can't be used, set `aria-disabled` and remove the `href`
   target, or render a disabled `Button` instead.
+- **Page states:** every list shows one of `LoadingState`, `ErrorState` or
+  `EmptyState` when it has no items to render. Only give an action that works
+  today. `ErrorState` shows "Try again" only when you pass `onRetry`, so leave
+  it out when nothing can be retried (in an `error.tsx`, pass Next's `retry`).
+  Wrap custom `Skeleton`s in an element with `role="status"` and a text label.
 - **New component?** Add it here only once two or more places need it, export
   it from `index.ts`, and add a row to the table above.
