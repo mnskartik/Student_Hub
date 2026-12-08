@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { ButtonLink, ErrorState } from "@/components/ui";
+import { ButtonLink, ErrorState, PageContainer } from "@/components/ui";
 
 export default function RouteError({
   error,
@@ -16,7 +16,7 @@ export default function RouteError({
   }, [error]);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    <PageContainer>
       <h1 className="sr-only">Something went wrong</h1>
       <ErrorState
         description="This page couldn't be loaded. Trying again often fixes it."
@@ -27,6 +27,6 @@ export default function RouteError({
           </ButtonLink>
         }
       />
-    </div>
+    </PageContainer>
   );
 }

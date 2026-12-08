@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { CloseIcon, MenuIcon, NavIcon } from "@/components/icons";
 import { NAV_ITEMS, isActivePath } from "@/lib/navigation";
-import { focusRing } from "@/lib/styles";
+import { focusRing, pageWidth } from "@/lib/styles";
 
 /** Matches Tailwind's `md` breakpoint, where the desktop nav takes over. */
 const DESKTOP_QUERY = "(min-width: 48rem)";
@@ -58,7 +58,9 @@ export function SiteHeader() {
       ref={headerRef}
       className="border-line bg-surface/85 sticky top-0 z-40 border-b backdrop-blur-md"
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+      <div
+        className={`${pageWidth} flex h-16 items-center justify-between gap-6`}
+      >
         <Link
           href="/"
           onClick={closeMenu}
@@ -121,7 +123,7 @@ export function SiteHeader() {
         hidden={!menuOpen}
         className="animate-fade-in border-line bg-surface border-t md:hidden"
       >
-        <ul className="mx-auto flex max-w-6xl flex-col gap-0.5 px-5 py-2 sm:px-8">
+        <ul className={`${pageWidth} flex flex-col gap-0.5 py-2`}>
           {NAV_ITEMS.map((item) => {
             const active = isActivePath(pathname, item.href);
             return (

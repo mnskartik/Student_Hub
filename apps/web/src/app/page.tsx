@@ -1,9 +1,10 @@
 import Link from "next/link";
 
 import { ArrowRightIcon, NavIcon } from "@/components/icons";
-import { Badge, ButtonLink, SectionHeader } from "@/components/ui";
+import { Badge, ButtonLink, Container, SectionHeader } from "@/components/ui";
 import { NAV_ITEMS } from "@/lib/navigation";
-import { focusRing } from "@/lib/styles";
+import { cn } from "@/lib/cn";
+import { focusRing, pageWidth } from "@/lib/styles";
 
 const PRINCIPLES = [
   {
@@ -24,7 +25,7 @@ export default function Home() {
   return (
     <div className="animate-fade-in">
       <section className="border-line bg-surface border-b">
-        <div className="mx-auto max-w-6xl px-5 pt-20 pb-20 sm:px-8 sm:pt-28 sm:pb-24">
+        <Container className="py-20 sm:pt-28 sm:pb-24">
           <Badge dot className="px-3 py-1">
             Free · Open source · Student-first
           </Badge>
@@ -44,12 +45,12 @@ export default function Home() {
               Browse study resources
             </ButtonLink>
           </div>
-        </div>
+        </Container>
       </section>
 
       <section
         aria-labelledby="features-heading"
-        className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8"
+        className={cn(pageWidth, "py-20")}
       >
         <SectionHeader
           id="features-heading"
@@ -85,7 +86,7 @@ export default function Home() {
         aria-labelledby="principles-heading"
         className="border-line bg-surface border-t"
       >
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <Container className="py-20">
           <SectionHeader
             id="principles-heading"
             title="Built on a few simple principles"
@@ -100,7 +101,7 @@ export default function Home() {
               </div>
             ))}
           </dl>
-        </div>
+        </Container>
       </section>
     </div>
   );

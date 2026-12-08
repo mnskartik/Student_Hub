@@ -1,9 +1,13 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { CheckIcon } from "@/components/icons";
-import { Badge, Card, CardHeader, SectionHeader } from "@/components/ui";
-import { focusRing } from "@/lib/styles";
+import {
+  Badge,
+  Card,
+  CardHeader,
+  PageContainer,
+  PageHeader,
+} from "@/components/ui";
 
 type SectionPlaceholderProps = {
   title: string;
@@ -21,32 +25,12 @@ export function SectionPlaceholder({
   children,
 }: SectionPlaceholderProps) {
   return (
-    <div className="animate-fade-in mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-      <nav aria-label="Breadcrumb" className="text-muted text-sm">
-        <Link
-          href="/"
-          className={`hover:text-ink rounded transition-colors ${focusRing}`}
-        >
-          Home
-        </Link>
-        <span aria-hidden="true" className="text-line-strong mx-2">
-          /
-        </span>
-        <span aria-current="page" className="text-body">
-          {title}
-        </span>
-      </nav>
+    <PageContainer>
+      <PageHeader title={title} description={description} />
 
-      <SectionHeader
-        as="h1"
-        title={title}
-        description={description}
-        className="mt-6"
-      />
+      {children}
 
-      {children && <div className="mt-12">{children}</div>}
-
-      <Card flush className="mt-12 max-w-2xl">
+      <Card flush className="max-w-2xl">
         <section aria-labelledby="coming-soon">
           <CardHeader>
             <h2 id="coming-soon" className="text-ink text-sm font-medium">
@@ -67,6 +51,6 @@ export function SectionPlaceholder({
           </ul>
         </section>
       </Card>
-    </div>
+    </PageContainer>
   );
 }
