@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 
-import { NavIcon } from "@/components/icons";
+import { ResourceList } from "@/components/resources/resource-list";
 import { SectionPlaceholder } from "@/components/section-placeholder";
-import { EmptyState } from "@/components/ui";
+import { Badge, SectionHeader } from "@/components/ui";
+import { MOCK_RESOURCES } from "@/lib/resources/mock-resources";
 
 export const metadata: Metadata = {
   title: "Study Resources",
 };
 
 export default function ResourcesPage() {
+  const count = MOCK_RESOURCES.length;
+
   return (
     <SectionPlaceholder
       title="Study Resources"
-      description="Find, share and bookmark helpful study material."
+      description="Browse notes, study material, previous-year questions and useful links."
       plannedFeatures={[
         "Search, filter and sort resources by subject and level",
         "Upload or link notes, guides and past papers",
@@ -20,11 +23,15 @@ export default function ResourcesPage() {
         "Report inaccurate or inappropriate content",
       ]}
     >
-      <EmptyState
-        icon={<NavIcon href="/resources" className="size-6" />}
-        title="No resources yet"
-        description="Shared notes, guides and past papers will be listed here once they are added."
-      />
+      <section aria-labelledby="all-resources" className="flex flex-col gap-6">
+        <SectionHeader
+          id="all-resources"
+          title="All resources"
+          description={`${count} ${count === 1 ? "resource" : "resources"}`}
+          actions={<Badge>Sample data</Badge>}
+        />
+        <ResourceList resources={MOCK_RESOURCES} labelledBy="all-resources" />
+      </section>
     </SectionPlaceholder>
   );
 }
